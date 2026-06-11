@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PermitFlow AI — Contractor Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0D1117;
+    --ink2: #1C2333;
+    --surface: #161B27;
+    --card: #1E2636;
+    --border: rgba(255,255,255,0.07);
+    --accent: #F5A623;
+    --accent2: #FF6B35;
+    --text: #E8EDF5;
+    --muted: #8A96A8;
+    --green: #22C55E;
+    --radius: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ink);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 64px;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: #000; font-weight: 600; font-size: 14px;
+    padding: 9px 20px; border-radius: var(--radius); text-decoration: none;
+    transition: opacity .15s;
+  }
+  .nav-cta:hover { opacity: .85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 100px 5% 80px;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(245,166,35,0.12) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.25);
+    color: var(--accent); font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px; margin-bottom: 28px;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(38px, 6vw, 72px); line-height: 1.05;
+    letter-spacing: -1px; margin-bottom: 24px; max-width: 800px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px); color: var(--muted);
+    max-width: 580px; margin-bottom: 40px; line-height: 1.6;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: var(--accent); color: #000; font-weight: 600; font-size: 15px;
+    padding: 14px 28px; border-radius: var(--radius); text-decoration: none;
+    transition: all .15s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #f5b942; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--text); font-weight: 500; font-size: 15px;
+    padding: 14px 28px; border-radius: var(--radius); text-decoration: none;
+    border: 1px solid var(--border); transition: all .15s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.2); background: var(--surface); }
+  .hero-proof {
+    margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--border);
+    width: 100%; max-width: 700px;
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+  }
+  .proof-stat { text-align: center; }
+  .proof-num { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--accent); }
+  .proof-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* SECTIONS */
+  section { padding: 100px 5%; }
+  .section-label {
+    font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800; line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-sub { font-size: 18px; color: var(--muted); max-width: 520px; line-height: 1.6; }
+  .center { text-align: center; }
+  .center .section-sub { margin: 0 auto; }
+
+  /* PROBLEM */
+  .problem { background: var(--surface); }
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; margin-top: 56px; border: 2px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .problem-item { background: var(--card); padding: 28px; }
+  .problem-num { font-family: 'Syne', sans-serif; font-size: 44px; font-weight: 800; color: var(--accent2); line-height: 1; margin-bottom: 10px; }
+  .problem-text { font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .problem-text strong { color: var(--text); display: block; font-size: 17px; margin-bottom: 4px; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 56px; }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px; transition: border-color .2s;
+  }
+  .service-card:hover { border-color: rgba(245,166,35,0.3); }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(245,166,35,0.1); display: flex; align-items: center;
+    justify-content: center; font-size: 22px; margin-bottom: 16px;
+  }
+  .service-title { font-weight: 600; font-size: 17px; margin-bottom: 8px; }
+  .service-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .service-tag {
+    display: inline-block; margin-top: 14px;
+    background: rgba(34,197,94,0.1); color: var(--green);
+    font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 6px;
+  }
+
+  /* HOW IT WORKS */
+  .how { background: var(--surface); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin-top: 56px; position: relative; }
+  .step { padding: 32px 24px; text-align: center; position: relative; }
+  .step::after {
+    content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 20px;
+  }
+  .step:last-child::after { display: none; }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.3);
+    color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+  }
+  .step-title { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 56px; max-width: 900px; margin-left: auto; margin-right: auto; }
+  .pricing-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 32px; position: relative;
+  }
+  .pricing-card.featured { border-color: var(--accent); }
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #000; font-size: 12px; font-weight: 600;
+    padding: 4px 14px; border-radius: 20px; white-space: nowrap;
+  }
+  .pricing-tier { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .pricing-price { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+  .pricing-price span { font-size: 16px; font-weight: 400; color: var(--muted); }
+  .pricing-desc { font-size: 14px; color: var(--muted); margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .pricing-features li { font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  .pricing-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .btn-outline {
+    display: block; text-align: center; padding: 12px; border-radius: var(--radius);
+    border: 1px solid var(--border); color: var(--text); text-decoration: none;
+    font-weight: 500; font-size: 14px; transition: all .15s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-filled {
+    display: block; text-align: center; padding: 12px; border-radius: var(--radius);
+    background: var(--accent); color: #000; text-decoration: none;
+    font-weight: 600; font-size: 14px; transition: opacity .15s;
+  }
+  .btn-filled:hover { opacity: .85; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--surface); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 56px; }
+  .testimonial-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+  .testimonial-quote { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; color: var(--accent); flex-shrink: 0;
+  }
+  .author-name { font-weight: 600; font-size: 14px; }
+  .author-title { font-size: 13px; color: var(--muted); }
+  .stars { color: var(--accent); font-size: 14px; margin-bottom: 12px; }
+
+  /* FAQ */
+  .faq-list { max-width: 720px; margin: 56px auto 0; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    width: 100%; text-align: left; background: none; border: none;
+    color: var(--text); font-size: 16px; font-weight: 500; padding: 20px 0;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; font-family: 'Inter', sans-serif;
+  }
+  .faq-q:hover { color: var(--accent); }
+  .faq-icon { font-size: 20px; color: var(--muted); flex-shrink: 0; transition: transform .2s; }
+  .faq-a { display: none; padding: 0 0 20px; font-size: 15px; color: var(--muted); line-height: 1.7; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* CTA FOOTER */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(245,166,35,0.08) 0%, rgba(255,107,53,0.05) 100%);
+    border-top: 1px solid var(--border); text-align: center; padding: 100px 5%;
+  }
+  .cta-section h2 { font-family: 'Syne', sans-serif; font-size: clamp(28px,4vw,48px); font-weight: 800; margin-bottom: 16px; }
+  .cta-section p { font-size: 18px; color: var(--muted); max-width: 480px; margin: 0 auto 36px; }
+
+  footer {
+    background: var(--ink2); border-top: 1px solid var(--border);
+    text-align: center; padding: 28px 5%;
+    font-size: 13px; color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .steps { grid-template-columns: 1fr; }
+    .step::after { content: '↓'; right: 50%; top: auto; bottom: -16px; transform: translateX(50%); }
+    .hero-proof { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Permit<span>Flow</span> AI</a>
+  <a href="#contact" class="nav-cta">Book a Free Demo</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">AI-Powered for Contractors in Los Angeles</div>
+  <h1>Stop losing jobs to <em>permit delays</em></h1>
+  <p class="hero-sub">PermitFlow AI automates your permit follow-ups, alerts you the moment city action is needed, and keeps every project moving — so your crew never sits idle waiting on paperwork.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Book a Free 15-Min Demo</a>
+    <a href="#how-it-works" class="btn-secondary">See How It Works</a>
+  </div>
+  <div class="hero-proof">
+    <div class="proof-stat">
+      <div class="proof-num">14 days</div>
+      <div class="proof-label">Avg permit delay caught before it costs you</div>
+    </div>
+    <div class="proof-stat">
+      <div class="proof-num">$500/mo</div>
+      <div class="proof-label">Starting — less than one day of crew idle time</div>
+    </div>
+    <div class="proof-stat">
+      <div class="proof-num">2 min</div>
+      <div class="proof-label">To understand any city permit notice, in plain English</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="section-label">The Real Cost</div>
+  <h2 class="section-title">Permits don't just delay projects.<br>They drain profit.</h2>
+  <div class="problem-grid">
+    <div class="problem-item">
+      <div class="problem-num">73%</div>
+      <div class="problem-text"><strong>of permit delays are preventable</strong>They come from missed correction notices, missing documents, and unanswered city emails — not from the city being slow.</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">$2,400</div>
+      <div class="problem-text"><strong>average cost per idle crew day</strong>When a permit stalls for a week because no one followed up, that's real money. Most contractors don't track it — but it's always there.</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">3 weeks</div>
+      <div class="problem-text"><strong>typical re-queue wait after a missed correction</strong>Miss a city response window and you don't just lose days — you lose weeks as your permit goes back to the bottom of the queue.</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">0</div>
+      <div class="problem-text"><strong>contractors who enjoy reading city emails</strong>Permit notices are written in bureaucratic language that takes 20+ minutes to decode. Most contractors read them wrong or skip them entirely.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Build For You</div>
+  <h2 class="section-title">Five systems. One dashboard.<br>Zero dropped balls.</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <div class="service-title">Permit Status Monitoring</div>
+      <div class="service-desc">Every permit you're running gets tracked automatically. The moment a city email arrives, our AI reads it, classifies the action needed, and alerts you — in plain English, not bureaucratic language.</div>
+      <span class="service-tag">Saves 3–5 hrs/week</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✉️</div>
+      <div class="service-title">Automated City Follow-Ups</div>
+      <div class="service-desc">When a permit sits without a response for 5 business days, the system drafts a professional follow-up email to the city department — ready for you to approve and send in one click.</div>
+      <span class="service-tag">Never miss a window</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📞</div>
+      <div class="service-title">AI Voice Alerts (Bland.ai)</div>
+      <div class="service-desc">If a correction notice lands and goes unread for 48 hours, our AI calls your phone with a plain-English summary of what's needed and how urgent it is. No more buried emails.</div>
+      <span class="service-tag">Critical notices in minutes</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📄</div>
+      <div class="service-title">Document Checklist Automation</div>
+      <div class="service-desc">When the city requests a missing document, the system tells you exactly what's needed, where to find it, and drafts the submission cover letter. Resubmissions that used to take days take 20 minutes.</div>
+      <span class="service-tag">Cut resubmission time 80%</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎉</div>
+      <div class="service-title">Approval & Crew Mobilization</div>
+      <div class="service-desc">The moment a permit is approved, you get an instant SMS and email — with a ready-to-send crew mobilization message. No more finding out days later because you didn't check your inbox.</div>
+      <span class="service-tag">First to know, every time</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-title">Multi-Project Dashboard</div>
+      <div class="service-desc">Running 5 jobs at once? See every permit's status, last city action, and next required step on one screen. Built for contractors who can't afford to let anything fall through.</div>
+      <span class="service-tag">Total visibility</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="how">
+  <div class="center">
+    <div class="section-label">The Process</div>
+    <h2 class="section-title">Set up in a day.<br>Runs itself after that.</h2>
+    <p class="section-sub">We configure the entire system for you. You provide the permit numbers. We handle everything else.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">You enter your permits</div>
+      <div class="step-desc">Add your active permits to your dashboard — project name, city department, and submission date. Takes 5 minutes per project.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">AI monitors city communications</div>
+      <div class="step-desc">Our system watches for any city response. When one arrives, it reads the notice and classifies the required action automatically.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">You get a plain-English alert</div>
+      <div class="step-desc">SMS and email tells you exactly what the city said and what you need to do — no bureaucratic jargon, no guessing.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Draft response is ready to send</div>
+      <div class="step-desc">The system prepares your response to the city. You review it, click approve, and it's sent. The whole process takes under 10 minutes.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-title">Approval triggers crew mobilization</div>
+      <div class="step-desc">When the permit clears, your crew gets notified automatically. No lag time, no phone tag. Everyone moves the same day.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="center">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Less than one day of<br>crew sitting idle.</h2>
+    <p class="section-sub">Every plan includes full setup, training, and ongoing support. No contracts — cancel anytime.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tier">Starter</div>
+      <div class="pricing-price">$500<span>/mo</span></div>
+      <div class="pricing-desc">For solo contractors running 1–3 jobs at a time</div>
+      <ul class="pricing-features">
+        <li>Up to 3 active permits tracked</li>
+        <li>Email & SMS permit alerts</li>
+        <li>Plain-English notice translation</li>
+        <li>Draft follow-up emails</li>
+        <li>Approval notifications</li>
+        <li>Email support</li>
+      </ul>
+      <a href="#contact" class="btn-outline">Get Started</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pricing-tier">Growth</div>
+      <div class="pricing-price">$750<span>/mo</span></div>
+      <div class="pricing-desc">For contractors managing 4–10 active projects</div>
+      <ul class="pricing-features">
+        <li>Up to 10 active permits</li>
+        <li>Everything in Starter</li>
+        <li>AI voice call alerts (Bland.ai)</li>
+        <li>Multi-project dashboard</li>
+        <li>Document checklist automation</li>
+        <li>Priority support + monthly check-in</li>
+      </ul>
+      <a href="#contact" class="btn-filled">Book a Demo</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier">Pro</div>
+      <div class="pricing-price">$1,000<span>/mo</span></div>
+      <div class="pricing-desc">For GC firms with multiple PMs and high permit volume</div>
+      <ul class="pricing-features">
+        <li>Unlimited active permits</li>
+        <li>Everything in Growth</li>
+        <li>Multi-user access (up to 5 team members)</li>
+        <li>Custom city department integrations</li>
+        <li>Monthly strategy call with PermitFlow team</li>
+        <li>White-glove onboarding</li>
+      </ul>
+      <a href="#contact" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="center">
+    <div class="section-label">From the Field</div>
+    <h2 class="section-title">Contractors who stopped<br>losing time to permits</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"I had a correction notice sitting in my inbox for 11 days before I realized it. That mistake pushed a full project 3 weeks. Since PermitFlow, I've never missed a city response. Worth every cent."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div>
+          <div class="author-name">Marcus R.</div>
+          <div class="author-title">General Contractor · Los Angeles, CA</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"I'm running 6 jobs right now. Before this, I had a spreadsheet and was still dropping things. Now I get a text the second anything changes on any permit. The dashboard alone is worth the monthly fee."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">DT</div>
+        <div>
+          <div class="author-name">Diana T.</div>
+          <div class="author-title">GC Firm Owner · Pasadena, CA</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"The city sent back a notice asking for 4 specific documents. PermitFlow told me exactly what they were, where to find them, and drafted the response email. I was back in queue within 24 hours instead of a week."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">JL</div>
+        <div>
+          <div class="author-name">Jason L.</div>
+          <div class="author-title">Remodeling Contractor · Glendale, CA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="center">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common questions</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How long does setup take?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Most contractors are fully set up within 24 hours. We handle all the technical configuration — you just provide your active permit numbers and contact info. There's nothing to install or learn beyond logging into your dashboard.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Which cities and jurisdictions do you support?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">We currently support all LA County jurisdictions including the City of Los Angeles, Pasadena, Glendale, Burbank, Santa Monica, and surrounding cities. If you work outside this area, contact us — we're expanding rapidly.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do I need to forward my city emails to you?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Yes — you set up a simple email forwarding rule (takes 2 minutes) so that any city permit email also goes to your PermitFlow inbox. We monitor it from there. Your original emails stay exactly where they are.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What if I want to cancel?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">No contracts, no cancellation fees. You can cancel anytime with 30 days notice. We'll export all your permit history and hand it over cleanly.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is my permit data secure?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Yes. All data is encrypted in transit and at rest. We never share your project information with any third party. Your permit data is yours — always.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        I already have a project manager. Do I still need this?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">PermitFlow makes your PM more effective, not redundant. Instead of spending 3–5 hours per week tracking permit status and drafting city correspondence, they can focus on field coordination. Most of our Growth and Pro clients have project managers on staff.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to stop losing time<br>to permit delays?</h2>
+  <p>Book a free 15-minute demo. We'll show you the system live and tell you exactly what it would look like for your active jobs.</p>
+  <a href="https://calendly.com/YOURUSERNAME" class="btn-primary" style="font-size:16px; padding:16px 36px;">Book Your Free Demo →</a>
+  <p style="margin-top:20px; font-size:14px; color: var(--muted);">No sales pressure. No commitment. Just a live walkthrough.</p>
+</section>
+
+<footer>
+  <p>© 2026 PermitFlow AI · Los Angeles, CA · <a href="mailto:hello@permitflowai.com">hello@permitflowai.com</a></p>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>
